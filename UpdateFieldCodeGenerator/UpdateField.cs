@@ -16,6 +16,8 @@ namespace UpdateFieldCodeGenerator
         public FieldInfo SizeForField { get; }
         public string UpdateBitGroup { get; }
 
+        public UpdateFieldFlag ClientVisibleFlag => Flag & (UpdateFieldFlag.Owner | UpdateFieldFlag.PartyMember | UpdateFieldFlag.UnitAll | UpdateFieldFlag.Empath);
+
         public UpdateField(Type type, UpdateFieldFlag flag, int size = 0, int bitSize = 0, CustomUpdateFieldFlag customFlag = CustomUpdateFieldFlag.None,
             IReadOnlyCollection<Condition> conditions = null, string comment = null, string updateBitGroup = null, [CallerLineNumber] int order = 0)
         {

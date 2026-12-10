@@ -191,8 +191,8 @@ namespace UpdateFieldCodeGenerator.Formats
             name = RenameField(name);
 
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
 
             var type = updateField.Type;
             var outputFieldName = updateField.SizeForField != null ? string.Format(name, "") : name;
@@ -308,8 +308,8 @@ namespace UpdateFieldCodeGenerator.Formats
         {
             name = RenameField(name);
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
 
             var nameUsedToWrite = name;
             if (updateField.Type.IsArray)
@@ -336,8 +336,8 @@ namespace UpdateFieldCodeGenerator.Formats
         {
             name = RenameField(name);
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
 
             var nameUsedToWrite = name;
             var arrayLoopBlockIndex = -1;
@@ -367,8 +367,8 @@ namespace UpdateFieldCodeGenerator.Formats
         {
             name = RenameField(name);
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if ((flags & {updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag.", "", "(", ")")}) != UpdateFieldFlag.None)" });
 
             var initVar = $"{name} = false;";
             if (updateField.Type.IsArray)

@@ -205,9 +205,6 @@ namespace UpdateFieldCodeGenerator.Formats
                         else
                             bitMaskByFlag.ComputeIfAbsent(UpdateFieldFlag.None, k => new BitArray(_bitCounter)).Set(i, true);
                     }
-
-                    var noneFlags = new int[(_bitCounter + 31) / 32];
-                    bitMaskByFlag[UpdateFieldFlag.None].CopyTo(noneFlags, 0);
                 }
 
                 if (_allUsedFlags != UpdateFieldFlag.None)
@@ -399,13 +396,13 @@ namespace UpdateFieldCodeGenerator.Formats
 
         public override IReadOnlyList<FlowControlBlock> OnField(string name, UpdateField updateField, IReadOnlyList<FlowControlBlock> previousControlFlow)
         {
-            _allUsedFlags |= updateField.Flag;
+            _allUsedFlags |= updateField.ClientVisibleFlag;
 
             name = RenameField(name);
 
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
 
             var type = updateField.Type;
             var access = _writeUpdateMasks ? "->" : ".";
@@ -537,8 +534,8 @@ namespace UpdateFieldCodeGenerator.Formats
             name = RenameField(name);
 
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
 
             var nameUsedToWrite = name;
             if (updateField.Type.IsArray)
@@ -565,8 +562,8 @@ namespace UpdateFieldCodeGenerator.Formats
             name = RenameField(name);
 
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
 
             var nameUsedToWrite = name;
             var arrayLoopBlockIndex = -1;
@@ -599,8 +596,8 @@ namespace UpdateFieldCodeGenerator.Formats
             name = RenameField(name);
 
             var flowControl = new List<FlowControlBlock>();
-            if (_create && updateField.Flag != UpdateFieldFlag.None)
-                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.Flag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
+            if (_create && updateField.ClientVisibleFlag != UpdateFieldFlag.None)
+                flowControl.Add(new FlowControlBlock { Statement = $"if (fieldVisibilityFlags.HasFlag({updateField.ClientVisibleFlag.ToFlagsExpression(" | ", "UpdateFieldFlag::")}))" });
 
             var nameUsedToWrite = name;
             if (updateField.Type.IsArray)
