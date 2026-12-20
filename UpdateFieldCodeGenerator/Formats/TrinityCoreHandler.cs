@@ -656,13 +656,13 @@ namespace UpdateFieldCodeGenerator.Formats
             var bitIndex = _previousFieldCounters;
 
             if (_flagByUpdateBit.ContainsKey(bitIndex[0]))
-                _flagByUpdateBit[bitIndex[0]].UnionWith(updateField.Flag.ToFlagSet());
+                _flagByUpdateBit[bitIndex[0]].UnionWith(updateField.ClientVisibleFlag.ToFlagSet());
             else
-                _flagByUpdateBit[bitIndex[0]] = new SortedSet<UpdateFieldFlag>(updateField.Flag.ToFlagSet());
+                _flagByUpdateBit[bitIndex[0]] = new SortedSet<UpdateFieldFlag>(updateField.ClientVisibleFlag.ToFlagSet());
 
             if (updateField.Type.IsArray)
                 for (var i = 1; i < bitIndex.Count; ++i)
-                    _flagByUpdateBit[bitIndex[i]] = new SortedSet<UpdateFieldFlag>(updateField.Flag.ToFlagSet());
+                    _flagByUpdateBit[bitIndex[i]] = new SortedSet<UpdateFieldFlag>(updateField.ClientVisibleFlag.ToFlagSet());
         }
 
         private void WriteField(string name, string access, Type type, int bitSize, UpdateFieldFlag flag)
