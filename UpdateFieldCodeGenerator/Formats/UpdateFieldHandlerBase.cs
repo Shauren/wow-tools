@@ -334,14 +334,20 @@ namespace UpdateFieldCodeGenerator.Formats
                 else
                 {
                     // dynamic fields with sizes as bits
+                    moveFieldBeforeField("characterBankTabSettings", true, "characterBankTabSettings", false);
+                    moveFieldBeforeField("accountBankTabSettings", true, "characterBankTabSettings", false);
                     FinishControlBlocks("blocks_after_accountBankTabSettings");
                     FinishBitPack("bits_after_accountBankTabSettings");
-                    moveFieldBeforeField("blocks_after_accountBankTabSettings", false, "farsightObject", false);
-                    moveFieldBeforeField("bits_after_accountBankTabSettings", false, "farsightObject", false);
-                    moveFieldAfterField("characterBankTabSettings", true, "bits_after_accountBankTabSettings", false);
-                    moveFieldAfterField("accountBankTabSettings", true, "characterBankTabSettings", true);
-                    moveFieldAfterField("characterBankTabSettings", false, "accountBankTabSettings", true);
-                    moveFieldAfterField("accountBankTabSettings", false, "characterBankTabSettings", false);
+                    if (this is TrinityCoreHandler)
+                    {
+                        moveFieldAfterField("bits_after_accountBankTabSettings", false, "accountBankTabSettings", true);
+                        moveFieldAfterField("blocks_after_accountBankTabSettings", false, "accountBankTabSettings", true);
+                    }
+                    else
+                    {
+                        moveFieldBeforeField("blocks_after_accountBankTabSettings", false, "characterBankTabSettings", true);
+                        moveFieldBeforeField("bits_after_accountBankTabSettings", false, "characterBankTabSettings", true);
+                    }
 
                     moveFieldAfterField("questSession.has_value()", false, "WriteUpdate_FinishControlBlocks_Optionals", false);
                     moveFieldAfterField("petStable.has_value()", false, "questSession.has_value()", false);
